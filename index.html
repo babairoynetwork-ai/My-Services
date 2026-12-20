@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Services" />
+  <title>My Services</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --indigo: #1e3a8a;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --gold: #facc15;
+      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 26px -10px rgba(30, 58, 138, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .hero-header.compact {
+      padding-bottom: 14px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+      background: #1e3a8a;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3.5px solid rgba(255, 255, 255, 0.28);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, var(--indigo) 0%, #1d4ed8 55%, var(--blue) 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.45);
+    }
+
+    .login-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: block;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 24px -8px rgba(30, 58, 138, 0.5);
+    }
+
+    .login-card h2 {
+      margin: 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .login-card p.login-sub {
+      margin: 6px 0 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input, .month-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .month-input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      border: 1.5px solid var(--blue-border);
+      background: var(--blue-light);
+      color: var(--indigo);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .error-banner {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* Home Screen */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin: 4px 2px 10px;
+    }
+
+    .service-card {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .service-card:active {
+      transform: scale(0.985);
+      border-color: var(--blue-border);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(30, 58, 138, 0.5);
+    }
+
+    .service-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .service-info h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .service-info p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .service-chevron {
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .stat-box.pending {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .stat-box.paid {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 3px;
+      opacity: 0.92;
+    }
+
+    .future-card {
+      margin-top: 14px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Quick shortcut strip on home */
+    .quick-links {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Consumer Details Screen */
+    .month-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .month-nav {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .month-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .month-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .month-input {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--indigo);
+      box-shadow: none;
+    }
+
+    .month-input:focus {
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: #334155;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      border-color: var(--indigo);
+      color: #fff;
+      box-shadow: 0 5px 14px -5px rgba(30, 58, 138, 0.5);
+    }
+
+    .pill-btn.active-pending {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .pill-btn.active-paid {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .add-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 14px -5px rgba(30, 58, 138, 0.5);
+    }
+
+    /* Consumer Card */
+    .consumer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .consumer-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .consumer-card.is-paid {
+      border-color: var(--green-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .card-id {
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+      letter-spacing: 0.03em;
+    }
+
+    .card-tools {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn.danger {
+      color: var(--red);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 4px 10px;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .paid-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber);
+      transition: all 0.14s ease;
+    }
+
+    .paid-toggle.paid {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .card-actions button {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .copy-id-box {
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .copy-id-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: 0.04em;
+    }
+
+    .steps-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .steps-box ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .steps-box li {
+      margin-bottom: 4px;
+    }
+
+    .pay-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .copied-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 500px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35);
+      pointer-events: auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .undo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .undo-btn {
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .undo-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      background: var(--gold);
+      transition: width 1s linear;
+    }
+
+    .modal-footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .backup-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .backup-section h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .backup-section p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading -->
+  <div id="loadingScreen" class="loading-screen">
+    <img src="./icon-192.png" alt="My Services" style="width:64px;height:64px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,0.28);" />
+    <div class="spinner"></div>
+    <div style="font-size:14px;font-weight:600;opacity:0.9;">My Services লোড হচ্ছে...</div>
+  </div>
+
+  <!-- Login Screen (Single-user, NO public sign-up) -->
+  <div id="loginScreen" class="login-wrap hidden">
+    <div class="login-card">
+      <img src="./icon-192.png" alt="My Services" class="login-logo" />
+      <h2>My Services</h2>
+      <p class="login-sub">নিরাপদ ব্যক্তিগত লগইন</p>
+
+      <div id="loginError" class="error-banner hidden"></div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="loginEmail">ইমেইল</label>
+          <input id="loginEmail" class="input" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">পাসওয়ার্ড</label>
+          <div class="input-box">
+            <input id="loginPassword" class="input" type="password" placeholder="••••••••" required autocomplete="current-password" style="padding-right:44px;" />
+            <button type="button" id="togglePwBtn" class="pw-toggle" aria-label="পাসওয়ার্ড দেখুন">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="loginSubmitBtn" type="submit" class="btn-primary">
+          <span>লগইন করুন</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- SCREEN 1: HOME -->
+    <section id="homeScreen">
+      <header class="hero-header">
+        <div class="header-row">
+          <div class="brand">
+            <img src="./icon-192.png" alt="My Services" />
+            <div class="brand-text">
+              <h1>My Services</h1>
+              <div id="userEmailLabel" class="brand-sub"></div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn" id="homeBackupBtn" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="logoutBtn" title="Logout" aria-label="Logout">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Cloud Sync চালু</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="section-title">আপনার সার্ভিসসমূহ</div>
+
+        <button type="button" class="service-card" id="openElectricBtn">
+          <div class="service-top">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </div>
+            <div class="service-info">
+              <h3>ইলেকট্রিক বিল পেমেন্ট</h3>
+              <p id="homeMonthSubtitle">WBSEDCL · চলতি মাস</p>
+            </div>
+            <svg class="service-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+
+          <div class="home-stats">
+            <div class="stat-box">
+              <div id="homeTotalCount" class="stat-num">0</div>
+              <div class="stat-lbl">মোট কনজিউমার</div>
+            </div>
+            <div class="stat-box pending">
+              <div id="homePendingCount" class="stat-num">0</div>
+              <div class="stat-lbl">Pending</div>
+            </div>
+            <div class="stat-box paid">
+              <div id="homePaidCount" class="stat-num">0</div>
+              <div class="stat-lbl">Paid</div>
+            </div>
+          </div>
+        </button>
+
+        <div class="quick-links">
+          <a class="quick-link" href="https://portal.wbsedcl.in/webdynpro/resources/wbsedcl/wbpaymentreceipt/ViewPaymentReceipt?payReceipt=N" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Payment Receipt</span>
+          </a>
+          <button type="button" class="quick-link" id="homeExportBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Backup</span>
+          </button>
+        </div>
+
+        <div class="future-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <div>
+            <strong style="display:block;color:#334155;">ভবিষ্যতের সার্ভিস</strong>
+            গ্যাস, জল বা রিচার্জের মতো নতুন সার্ভিস পরে এখানে যোগ করা যাবে।
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- SCREEN 2: CONSUMER DETAILS -->
+    <section id="electricScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn" id="backHomeBtn" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">ইলেকট্রিক বিল পেমেন্ট</h1>
+              <div class="brand-sub">WBSEDCL কনজিউমার তালিকা</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn" id="detailBackupBtn" title="Backup / Restore" aria-label="Backup / Restore">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Billing Month Selector -->
+        <div class="month-bar">
+          <button type="button" class="month-nav" id="prevMonthBtn" aria-label="আগের মাস">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="month-input-wrap">
+            <span class="month-label">Billing Month</span>
+            <input type="month" id="monthSelector" class="month-input" />
+          </div>
+          <button type="button" class="month-nav" id="nextMonthBtn" aria-label="পরের মাস">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" data-filter="all">All (<span id="filterAllCount">0</span>)</button>
+          <button type="button" class="pill-btn" data-filter="pending">Pending (<span id="filterPendingCount">0</span>)</button>
+          <button type="button" class="pill-btn" data-filter="paid">Paid (<span id="filterPaidCount">0</span>)</button>
+        </div>
+
+        <!-- Search & Add -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="নাম, Consumer ID বা নোট খুঁজুন..." />
+          </div>
+          <button type="button" class="add-btn" id="addConsumerBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>নতুন যোগ করুন</span>
+          </button>
+        </div>
+
+        <!-- Consumer Cards -->
+        <div id="consumerList" class="consumer-list"></div>
+      </main>
+    </section>
+  </div>
+
+  <!-- Add / Edit Consumer Modal -->
+  <div id="consumerModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="consumerModalTitle">নতুন কনজিউমার যোগ করুন</h3>
+        <button type="button" class="close-btn" data-close="consumerModal" aria-label="বন্ধ করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="consumerForm">
+        <input type="hidden" id="editDocId" />
+        <div class="field">
+          <label for="consumerName">কনজিউমারের নাম *</label>
+          <input id="consumerName" class="input" type="text" placeholder="যেমন: বাড়ি / বাবা / দোকান" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="consumerIdInput">Consumer ID *</label>
+          <input id="consumerIdInput" class="input" type="text" inputmode="numeric" placeholder="যেমন: 100234567" required maxlength="30" />
+        </div>
+        <div class="field">
+          <label for="consumerNote">নোট / ঠিকানা (ঐচ্ছিক)</label>
+          <input id="consumerNote" class="input" type="text" placeholder="যেমন: গ্রাউন্ড ফ্লোর / মিটার ২" maxlength="100" />
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="consumerModal">বাতিল</button>
+          <button type="submit" id="saveConsumerBtn" class="btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pay Popup Modal -->
+  <div id="payModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="payModalTitle">WBSEDCL বিল পেমেন্ট</h3>
+        <button type="button" class="close-btn" data-close="payModal" aria-label="বন্ধ করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="payCopiedBadge" class="copied-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Consumer ID অটো কপি হয়ে গেছে</span>
+      </div>
+
+      <div class="copy-id-box">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#475569;">Consumer ID</div>
+          <div id="payConsumerIdText" class="copy-id-val"></div>
+        </div>
+        <button type="button" class="btn-secondary" id="payRecopyBtn" style="padding:8px 12px;font-size:13px;">Copy</button>
+      </div>
+
+      <div class="steps-box">
+        <strong>পেমেন্টের সহজ ৩ ধাপ:</strong>
+        <ol>
+          <li>WBSEDCL পেজে গিয়ে <strong>Paste</strong> করো Consumer ID</li>
+          <li><strong>Captcha</strong> দেখে লিখে দাও</li>
+          <li><strong>Proceed</strong>-এ ক্লিক করে বিল দেখে পেমেন্ট করো</li>
+        </ol>
+      </div>
+
+      <div class="pay-links">
+        <a class="btn-primary" style="text-decoration:none;" href="https://portal.wbsedcl.in/onlinepay/OnlineBillPay.jsp" target="_blank" rel="noopener noreferrer">
+          <span>Open WBSEDCL</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="btn-secondary" href="https://portal.wbsedcl.in/webdynpro/resources/wbsedcl/wbpaymentreceipt/ViewPaymentReceipt?payReceipt=N" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Payment Receipt দেখুন</span>
+        </a>
+        <a class="btn-ghost" style="text-decoration:none;font-size:13px;" href="https://portal.wbsedcl.in/irj/go/km/docs/bills/MDMPrepaidPayment/index.html" target="_blank" rel="noopener noreferrer">
+          <span>Smart Meter Prepaid Recharge</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backupModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Export ও Restore ব্যাকআপ</h3>
+        <button type="button" class="close-btn" data-close="backupModal" aria-label="বন্ধ করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="backup-section">
+        <h4>Export Backup (JSON)</h4>
+        <p>ক্লাউড সিঙ্কের পাশাপাশি অতিরিক্ত নিরাপত্তার জন্য সব কনজিউমার ও পেইড তারিখের কপি ডাউনলোড করে রাখো।</p>
+        <button type="button" id="exportJsonBtn" class="btn-primary">ডাউনলোড ব্যাকআপ (.json)</button>
+      </div>
+
+      <div class="backup-section" style="margin-bottom:0;">
+        <h4>Restore Backup (JSON)</h4>
+        <p>আগে সেভ করা ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনো (বিদ্যমান ডেটা মুছবে না, নতুন/আপডেটগুলো যোগ হবে)।</p>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
+        <button type="button" id="triggerRestoreBtn" class="btn-secondary" style="width:100%;">ব্যাকআপ ফাইল বেছে নিন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts (including 30-second Undo Delete) -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyApOyiQCPPrpEfx8H5oxCvIbSigGrUisFA",
+      authDomain: "my-services-app-2208f.firebaseapp.com",
+      projectId: "my-services-app-2208f",
+      storageBucket: "my-services-app-2208f.firebasestorage.app",
+      messagingSenderId: "10333138126",
+      appId: "1:10333138126:web:0963b57fae0fa08ec7749f",
+      measurementId: "G-S41G6YB5ZK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // State
+    let currentUser = null;
+    let unsubscribeConsumers = null;
+    let consumers = []; // raw from Firestore
+    let currentFilter = 'all';
+    let selectedMonth = getCurrentMonth();
+    let currentPayId = '';
+    const pendingDeletes = new Map(); // docId -> { timer, interval, remaining, item, toastEl }
+
+    // DOM helpers
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCurrentMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function shiftMonth(ym, delta) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym;
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    }
+
+    // Format paid date BEFORE Paid label, e.g., "20 Dec · ✓ Paid"
+    function formatPaidBadge(isoDate) {
+      if (!isoDate) return '✓ Paid';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return `${esc(isoDate)} · ✓ Paid`;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const shortDate = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      return `${shortDate} · ✓ Paid`;
+    }
+
+    function visibleConsumers() {
+      return consumers.filter((c) => !pendingDeletes.has(c.id));
+    }
+
+    function showToast(msg, duration = 2600) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      $('toastContainer').appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, duration);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        return ok;
+      }
+    }
+
+    // Render Home stats (always anchored to current month)
+    function renderHome() {
+      const list = visibleConsumers();
+      const thisMonth = getCurrentMonth();
+      const paidCount = list.filter((c) => c.paidMonths && c.paidMonths[thisMonth]).length;
+      const pendingCount = list.length - paidCount;
+
+      $('homeMonthSubtitle').textContent = `WBSEDCL · ${formatMonthLabel(thisMonth)}`;
+      $('homeTotalCount').textContent = list.length;
+      $('homePendingCount').textContent = pendingCount;
+      $('homePaidCount').textContent = paidCount;
+    }
+
+    // Render Consumer Details screen
+    function renderConsumers() {
+      renderHome();
+
+      const all = visibleConsumers();
+      const paidCount = all.filter((c) => c.paidMonths && c.paidMonths[selectedMonth]).length;
+      const pendingCount = all.length - paidCount;
+
+      $('filterAllCount').textContent = all.length;
+      $('filterPendingCount').textContent = pendingCount;
+      $('filterPaidCount').textContent = paidCount;
+
+      // Update active pill styling
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        const f = btn.dataset.filter;
+        btn.classList.remove('active', 'active-pending', 'active-paid');
+        if (f === currentFilter) {
+          if (f === 'pending') btn.classList.add('active-pending');
+          else if (f === 'paid') btn.classList.add('active-paid');
+          else btn.classList.add('active');
+        }
+      });
+
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filtered = all
+        .filter((c) => {
+          const isPaid = Boolean(c.paidMonths && c.paidMonths[selectedMonth]);
+          if (currentFilter === 'pending' && isPaid) return false;
+          if (currentFilter === 'paid' && !isPaid) return false;
+          if (!q) return true;
+          return (
+            (c.name || '').toLowerCase().includes(q) ||
+            (c.consumerId || '').toLowerCase().includes(q) ||
+            (c.note || '').toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+      const container = $('consumerList');
+      if (all.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>এখনও কোনো কনজিউমার যোগ করা হয়নি</strong>
+            উপরের <b>+ নতুন যোগ করুন</b> বাটনে ট্যাপ করে প্রথম Consumer ID সেভ করো।
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>কোনো মিল পাওয়া যায়নি</strong>
+            অন্য ফিল্টার বা সার্চ শব্দ দিয়ে দেখো।
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((c) => {
+        const paidDate = c.paidMonths && c.paidMonths[selectedMonth];
+        const isPaid = Boolean(paidDate);
+        const badgeLabel = isPaid ? formatPaidBadge(paidDate) : 'Pending · Mark Paid';
+        const noteHtml = c.note
+          ? `<span class="note-pill">${esc(c.note)}</span>`
+          : `<span></span>`;
+
+        return `
+          <article class="consumer-card ${isPaid ? 'is-paid' : ''}" data-doc="${esc(c.id)}">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="card-name">${esc(c.name)}</h3>
+                <div class="card-id">${esc(c.consumerId)}</div>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-icon-btn" data-action="edit" data-doc="${esc(c.id)}" title="এডিট" aria-label="এডিট">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button type="button" class="mini-icon-btn danger" data-action="delete" data-doc="${esc(c.id)}" title="ডিলিট" aria-label="ডিলিট">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-meta">
+              ${noteHtml}
+              <button type="button" class="paid-toggle ${isPaid ? 'paid' : ''}" data-action="toggle-paid" data-doc="${esc(c.id)}">
+                ${badgeLabel}
+              </button>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" data-action="copy" data-doc="${esc(c.id)}">Copy</button>
+              <button type="button" class="btn-primary" data-action="pay" data-doc="${esc(c.id)}">Pay</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Screen Navigation
+    function showScreen(name) {
+      if (name === 'electric') {
+        $('homeScreen').classList.add('hidden');
+        $('electricScreen').classList.remove('hidden');
+        renderConsumers();
+      } else {
+        $('electricScreen').classList.add('hidden');
+        $('homeScreen').classList.remove('hidden');
+        renderHome();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Modals
+    function openModal(id) {
+      $(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      $(id).classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.add('hidden');
+      });
+    });
+
+    // Firebase Auth Listener
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    onAuthStateChanged(auth, (user) => {
+      $('loadingScreen').classList.add('hidden');
+      currentUser = user;
+
+      if (unsubscribeConsumers) {
+        unsubscribeConsumers();
+        unsubscribeConsumers = null;
+      }
+
+      if (!user) {
+        consumers = [];
+        $('appShell').classList.add('hidden');
+        $('loginScreen').classList.remove('hidden');
+        return;
+      }
+
+      $('loginScreen').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+      $('userEmailLabel').textContent = user.email || '';
+      $('monthSelector').value = selectedMonth;
+
+      const colRef = collection(db, 'users', user.uid, 'consumers');
+      unsubscribeConsumers = onSnapshot(
+        colRef,
+        (snap) => {
+          consumers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          $('syncStatusText').textContent = 'Cloud Sync চালু';
+          renderConsumers();
+        },
+        (err) => {
+          console.error('Firestore error:', err);
+          $('syncStatusText').textContent = 'সিঙ্ক সমস্যা হয়েছে';
+          showToast('Firestore থেকে ডেটা লোড করতে সমস্যা হয়েছে।');
+        }
+      );
+    });
+
+    // Login Form
+    $('togglePwBtn').addEventListener('click', () => {
+      const inp = $('loginPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = $('loginEmail').value.trim();
+      const pw = $('loginPassword').value;
+      const errEl = $('loginError');
+      const btn = $('loginSubmitBtn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span>লগইন হচ্ছে...</span>';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pw);
+      } catch (err) {
+        let msg = 'লগইন করা যায়নি। ইমেইল ও পাসওয়ার্ড আবার দেখুন।';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          msg = 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।';
+        } else if (err.code === 'auth/too-many-requests') {
+          msg = 'অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।';
+        } else if (err.code === 'auth/unauthorized-domain') {
+          msg = 'এই ডোমেইনটি Firebase Authorized domains-এ যোগ করা নেই।';
+        }
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>লগইন করুন</span>';
+      }
+    });
+
+    // Logout (flush pending deletes safely first)
+    async function flushPendingDeletes() {
+      const tasks = [];
+      for (const [docId, entry] of pendingDeletes.entries()) {
+        clearTimeout(entry.timer);
+        clearInterval(entry.interval);
+        entry.toastEl.remove();
+        if (currentUser) {
+          tasks.push(deleteDoc(doc(db, 'users', currentUser.uid, 'consumers', docId)).catch(() => {}));
+        }
+      }
+      pendingDeletes.clear();
+      await Promise.all(tasks);
+    }
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await flushPendingDeletes();
+      await signOut(auth);
+      showScreen('home');
+    });
+
+    // Navigation & Filters
+    $('openElectricBtn').addEventListener('click', () => showScreen('electric'));
+    $('backHomeBtn').addEventListener('click', () => showScreen('home'));
+
+    $('monthSelector').addEventListener('change', (e) => {
+      if (e.target.value) {
+        selectedMonth = e.target.value;
+        renderConsumers();
+      }
+    });
+    $('prevMonthBtn').addEventListener('click', () => {
+      selectedMonth = shiftMonth(selectedMonth, -1);
+      $('monthSelector').value = selectedMonth;
+      renderConsumers();
+    });
+    $('nextMonthBtn').addEventListener('click', () => {
+      selectedMonth = shiftMonth(selectedMonth, 1);
+      $('monthSelector').value = selectedMonth;
+      renderConsumers();
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        renderConsumers();
+      });
+    });
+
+    $('searchInput').addEventListener('input', renderConsumers);
+
+    // Add / Edit Consumer
+    $('addConsumerBtn').addEventListener('click', () => {
+      $('editDocId').value = '';
+      $('consumerModalTitle').textContent = 'নতুন কনজিউমার যোগ করুন';
+      $('consumerName').value = '';
+      $('consumerIdInput').value = '';
+      $('consumerNote').value = '';
+      openModal('consumerModal');
+      setTimeout(() => $('consumerName').focus(), 100);
+    });
+
+    $('consumerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const docId = $('editDocId').value.trim();
+      const name = $('consumerName').value.trim();
+      const consumerId = $('consumerIdInput').value.trim();
+      const note = $('consumerNote').value.trim();
+
+      if (!name || !consumerId) return;
+
+      const btn = $('saveConsumerBtn');
+      btn.disabled = true;
+      btn.textContent = 'সেভ হচ্ছে...';
+
+      try {
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'consumers', docId), {
+            name,
+            consumerId,
+            note,
+            updatedAt: serverTimestamp()
+          });
+          showToast('আপডেট হয়ে গেছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'consumers'), {
+            name,
+            consumerId,
+            note,
+            paidMonths: {},
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast('নতুন কনজিউমার যোগ হয়েছে!');
+        }
+        closeModal('consumerModal');
+      } catch (err) {
+        console.error(err);
+        showToast('সেভ করা যায়নি। ইন্টারনেট চেক করুন।');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'সেভ করুন';
+      }
+    });
+
+    // 30-Second Undo Delete
+    function scheduleDeleteWithUndo(item) {
+      const DURATION = 30;
+      let remaining = DURATION;
+
+      const toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.innerHTML = `
+        <div class="undo-row">
+          <span class="undo-msg"><b>${esc(item.name)}</b> ডিলিট হয়েছে (${remaining}s)</span>
+          <button type="button" class="undo-btn">Undo</button>
+        </div>
+        <div class="undo-progress" style="width:100%"></div>
+      `;
+
+      const msgEl = toastEl.querySelector('.undo-msg');
+      const progressEl = toastEl.querySelector('.undo-progress');
+      const undoBtn = toastEl.querySelector('.undo-btn');
+
+      $('toastContainer').appendChild(toastEl);
+
+      // Kick off smooth bar shrink on next frame
+      requestAnimationFrame(() => {
+        progressEl.style.width = `${((remaining - 1) / DURATION) * 100}%`;
+      });
+
+      const interval = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          msgEl.innerHTML = `<b>${esc(item.name)}</b> ডিলিট হয়েছে (${remaining}s)`;
+          progressEl.style.width = `${((remaining - 1) / DURATION) * 100}%`;
+        }
+      }, 1000);
+
+      const timer = setTimeout(async () => {
+        clearInterval(interval);
+        pendingDeletes.delete(item.id);
+        toastEl.remove();
+        if (currentUser) {
+          try {
+            await deleteDoc(doc(db, 'users', currentUser.uid, 'consumers', item.id));
+          } catch (err) {
+            console.error(err);
+            showToast('স্থায়ীভাবে ডিলিট করতে সমস্যা হয়েছে।');
+            renderConsumers();
+          }
+        }
+      }, DURATION * 1000);
+
+      undoBtn.addEventListener('click', () => {
+        clearTimeout(timer);
+        clearInterval(interval);
+        pendingDeletes.delete(item.id);
+        toastEl.remove();
+        renderConsumers();
+        showToast(`${item.name} ফিরিয়ে আনা হয়েছে!`, 2000);
+      });
+
+      pendingDeletes.set(item.id, { timer, interval, item, toastEl });
+      renderConsumers();
+    }
+
+    // Card Actions (Delegated)
+    $('consumerList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser) return;
+
+      const action = btn.dataset.action;
+      const docId = btn.dataset.doc;
+      const item = consumers.find((c) => c.id === docId);
+      if (!item) return;
+
+      if (action === 'copy') {
+        const ok = await copyToClipboard(item.consumerId);
+        showToast(ok ? `Consumer ID কপি হয়েছে: ${item.consumerId}` : 'কপি করা যায়নি।');
+      } else if (action === 'pay') {
+        currentPayId = item.consumerId;
+        $('payModalTitle').textContent = `${item.name}`;
+        $('payConsumerIdText').textContent = item.consumerId;
+        const ok = await copyToClipboard(item.consumerId);
+        $('payCopiedBadge').classList.toggle('hidden', !ok);
+        openModal('payModal');
+      } else if (action === 'edit') {
+        $('editDocId').value = item.id;
+        $('consumerModalTitle').textContent = 'কনজিউমার এডিট করুন';
+        $('consumerName').value = item.name || '';
+        $('consumerIdInput').value = item.consumerId || '';
+        $('consumerNote').value = item.note || '';
+        openModal('consumerModal');
+      } else if (action === 'delete') {
+        scheduleDeleteWithUndo(item);
+      } else if (action === 'toggle-paid') {
+        const paidMonths = { ...(item.paidMonths || {}) };
+        if (paidMonths[selectedMonth]) {
+          delete paidMonths[selectedMonth];
+        } else {
+          paidMonths[selectedMonth] = getTodayISO();
+        }
+        try {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'consumers', item.id), {
+            paidMonths,
+            updatedAt: serverTimestamp()
+          });
+          showToast(
+            paidMonths[selectedMonth]
+              ? `${formatPaidBadge(paidMonths[selectedMonth])} সেভ হয়েছে`
+              : 'Pending হিসেবে মার্ক করা হয়েছে',
+            1800
+          );
+        } catch (err) {
+          console.error(err);
+          showToast('স্ট্যাটাস আপডেট করা যায়নি।');
+        }
+      }
+    });
+
+    $('payRecopyBtn').addEventListener('click', async () => {
+      const ok = await copyToClipboard(currentPayId);
+      $('payCopiedBadge').classList.toggle('hidden', !ok);
+      showToast(ok ? 'Consumer ID আবার কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+    });
+
+    // Export / Restore JSON Backup
+    function exportBackupJson() {
+      const payload = {
+        app: 'My Services',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        consumers: visibleConsumers().map(({ name, consumerId, note, paidMonths }) => ({
+          name: name || '',
+          consumerId: consumerId || '',
+          note: note || '',
+          paidMonths: paidMonths || {}
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my-services-backup-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ব্যাকআপ JSON ডাউনলোড হয়েছে!');
+    }
+
+    $('homeBackupBtn').addEventListener('click', () => openModal('backupModal'));
+    $('detailBackupBtn').addEventListener('click', () => openModal('backupModal'));
+    $('homeExportBtn').addEventListener('click', exportBackupJson);
+    $('exportJsonBtn').addEventListener('click', exportBackupJson);
+
+    $('triggerRestoreBtn').addEventListener('click', () => $('restoreFileInput').click());
+    $('restoreFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file || !currentUser) return;
+
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const list = Array.isArray(data.consumers) ? data.consumers : [];
+        if (list.length === 0) {
+          showToast('এই ব্যাকআপ ফাইলে কোনো কনজিউমার পাওয়া যায়নি।');
+          return;
+        }
+
+        const existingByCid = new Map(consumers.map((c) => [c.consumerId, c]));
+        let added = 0;
+        let updated = 0;
+
+        for (const row of list) {
+          const cid = String(row.consumerId || '').trim();
+          const name = String(row.name || '').trim();
+          if (!cid || !name) continue;
+          const note = String(row.note || '').trim();
+          const incomingPaid = (row.paidMonths && typeof row.paidMonths === 'object') ? row.paidMonths : {};
+
+          const match = existingByCid.get(cid);
+          if (match) {
+            await setDoc(
+              doc(db, 'users', currentUser.uid, 'consumers', match.id),
+              {
+                name,
+                consumerId: cid,
+                note,
+                paidMonths: { ...(match.paidMonths || {}), ...incomingPaid },
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+            updated++;
+          } else {
+            await addDoc(collection(db, 'users', currentUser.uid, 'consumers'), {
+              name,
+              consumerId: cid,
+              note,
+              paidMonths: incomingPaid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            added++;
+          }
+        }
+        closeModal('backupModal');
+        showToast(`রিস্টোর সম্পন্ন! নতুন: ${added}, আপডেট: ${updated}`, 3200);
+      } catch (err) {
+        console.error(err);
+        showToast('ফাইলটি সঠিক JSON ব্যাকআপ নয়।');
+      }
+    });
+
+    // Register Service Worker (relative path for GitHub Pages)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
