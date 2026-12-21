@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-services-v2';
+const CACHE_NAME = 'my-services-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Never cache Firebase, Firestore, Google Auth, or external portal calls
   if (
     url.origin !== self.location.origin ||
     url.hostname.includes('googleapis.com') ||
@@ -44,7 +43,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML navigation so GitHub Pages updates load cleanly
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
@@ -58,7 +56,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for local static assets (icons, manifest)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
