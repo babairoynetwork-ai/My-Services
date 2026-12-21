@@ -2176,13 +2176,91 @@
       links: 'linksScreen'
     };
 
-    function showScreen(name) {
+    let currentScreen = 'home';
+    let backPressCount = 0;
+    let lastBackPressTime = 0;
+    let historyReady = false;
+
+    function initBackHistory() {
+      if (historyReady) return;
+      historyReady = true;
+      history.replaceState({ msType: 'guard', screen: 'home' }, '');
+      history.pushState({ msType: 'home', screen: 'home' }, '');
+    }
+
+    function applyScreenUI(name) {
+      currentScreen = name;
       Object.entries(SCREENS).forEach(([k, id]) => {
         $(id).classList.toggle('hidden', k !== name);
       });
       renderAll();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+
+    function showScreen(name, fromPop = false) {
+      if (!fromPop) {
+        initBackHistory();
+        if (name === 'home') {
+          backPressCount = 0;
+          if (history.state && history.state.msType === 'sub') {
+            history.back();
+            return;
+          }
+        } else {
+          backPressCount = 0;
+          if (currentScreen === 'home') {
+            history.pushState({ msType: 'sub', screen: name }, '');
+          } else {
+            history.replaceState({ msType: 'sub', screen: name }, '');
+          }
+        }
+      }
+      applyScreenUI(name);
+    }
+
+    window.addEventListener('popstate', (e) => {
+      if (!historyReady || !currentUser) return;
+
+      // 1. If a modal is open, close it first and stay on current screen
+      const openModalEl = document.querySelector('.modal-backdrop:not(.hidden)');
+      if (openModalEl) {
+        openModalEl.classList.add('hidden');
+        history.pushState(
+          { msType: currentScreen === 'home' ? 'home' : 'sub', screen: currentScreen },
+          ''
+        );
+        return;
+      }
+
+      // 2. From any sub-tab, Back always returns to Home
+      if (currentScreen !== 'home') {
+        backPressCount = 0;
+        applyScreenUI('home');
+        if (e.state && e.state.msType === 'guard') {
+          history.pushState({ msType: 'home', screen: 'home' }, '');
+        }
+        return;
+      }
+
+      // 3. On Home screen, require 3 back presses within 2.5s to close app
+      const now = Date.now();
+      if (now - lastBackPressTime > 2500) {
+        backPressCount = 0;
+      }
+      backPressCount += 1;
+      lastBackPressTime = now;
+
+      if (backPressCount === 1) {
+        showToast('অ্যাপ বন্ধ করতে আর ২ বার ব্যাক করুন', 2200);
+        history.pushState({ msType: 'home', screen: 'home' }, '');
+      } else if (backPressCount === 2) {
+        showToast('অ্যাপ বন্ধ করতে আর ১ বার ব্যাক করুন', 2200);
+        history.pushState({ msType: 'home', screen: 'home' }, '');
+      } else {
+        backPressCount = 0;
+        history.back();
+      }
+    });
 
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => showScreen(btn.dataset.nav));
@@ -2221,6 +2299,7 @@
       $('appShell').classList.remove('hidden');
       $('userEmailLabel').textContent = user.email || '';
       $('monthSelector').value = selectedMonth;
+      initBackHistory();
 
       const subscribe = (colName, setter) => {
         const unsub = onSnapshot(
