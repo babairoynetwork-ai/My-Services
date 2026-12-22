@@ -2999,16 +2999,26 @@
       return bytes.buffer;
     }
 
-    async function deriveAesKey(password, saltB64) {
+    async function deriveAesKey(password, saltB64, iterations = 100000) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('এই ব্রাউজারে এনক্রিপশন (HTTPS) সাপোর্ট নেই।');
+      }
       const enc = new TextEncoder();
       const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
       return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: b64ToBuf(saltB64), iterations: 150000, hash: 'SHA-256' },
+        { name: 'PBKDF2', salt: b64ToBuf(saltB64), iterations, hash: 'SHA-256' },
         baseKey,
         { name: 'AES-GCM', length: 256 },
         true,
         ['encrypt', 'decrypt']
       );
+    }
+
+    function withTimeout(promise, ms, msg) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error(msg)), ms))
+      ]);
     }
 
     async function encryptJsonWithKey(key, obj) {
@@ -3169,11 +3179,19 @@
     // Setup Master Password
     $('vaultSetupForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
-      const p1 = $('setupMasterPw').value;
-      const p2 = $('setupMasterPw2').value;
       const errEl = $('vaultSetupError');
       errEl.classList.add('hidden');
+
+      const user = currentUser || auth.currentUser;
+      if (!user) {
+        errEl.textContent = 'লগইন এখনও যাচাই হচ্ছে—২–৩ সেকেন্ড অপেক্ষা করে আবার ক্লিক করো (ইন্টারনেট চালু রাখো)।';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      currentUser = user;
+
+      const p1 = $('setupMasterPw').value;
+      const p2 = $('setupMasterPw2').value;
       if (p1.length < 6) {
         errEl.textContent = 'কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।';
         errEl.classList.remove('hidden'); return;
@@ -3182,24 +3200,37 @@
         errEl.textContent = 'দুটো পাসওয়ার্ড মিলছে না।';
         errEl.classList.remove('hidden'); return;
       }
-      const btn = $('vaultSetupSubmitBtn'); btn.disabled = true; btn.textContent = 'চালু হচ্ছে...';
+
+      const btn = $('vaultSetupSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'চালু হচ্ছে...';
+      // Let browser paint button text before PBKDF2 work
+      await new Promise((r) => setTimeout(r, 25));
+
       try {
         const salt = bufToB64(crypto.getRandomValues(new Uint8Array(16)));
-        const key = await deriveAesKey(p1, salt);
+        const iterations = 100000;
+        const key = await deriveAesKey(p1, salt, iterations);
         const encVer = await encryptJsonWithKey(key, { check: VERIFIER_TEXT });
-        const meta = { salt, verifierIv: encVer.iv, verifierCipher: encVer.data, updatedAt: serverTimestamp() };
-        await setDoc(doc(db, 'users', currentUser.uid, 'meta', 'passVault'), meta);
-        passVaultMeta = { salt, verifierIv: encVer.iv, verifierCipher: encVer.data };
+        const meta = { salt, iterations, verifierIv: encVer.iv, verifierCipher: encVer.data, updatedAt: serverTimestamp() };
+        await withTimeout(
+          setDoc(doc(db, 'users', user.uid, 'meta', 'passVault'), meta),
+          12000,
+          'ক্লাউডে সেভ হতে দেরি হচ্ছে। ইন্টারনেট চেক করে আবার চেষ্টা করো।'
+        );
+        passVaultMeta = { salt, iterations, verifierIv: encVer.iv, verifierCipher: encVer.data };
         vaultCryptoKey = key;
-        $('setupMasterPw').value = ''; $('setupMasterPw2').value = '';
+        $('setupMasterPw').value = '';
+        $('setupMasterPw2').value = '';
         showToast('পাসওয়ার্ড ভল্ট চালু হয়ে গেছে!');
         openLoginsGate();
       } catch (err) {
-        console.error(err);
-        errEl.textContent = 'ভল্ট চালু করা যায়নি। ইন্টারনেট চেক করো।';
+        console.error('Vault setup error:', err);
+        errEl.textContent = err?.message || 'ভল্ট চালু করা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করো।';
         errEl.classList.remove('hidden');
       } finally {
-        btn.disabled = false; btn.textContent = 'ভল্ট চালু করুন';
+        btn.disabled = false;
+        btn.textContent = 'ভল্ট চালু করুন';
       }
     });
 
@@ -3212,7 +3243,7 @@
       errEl.classList.add('hidden');
       const btn = $('vaultUnlockSubmitBtn'); btn.disabled = true; btn.textContent = 'খুলছে...';
       try {
-        const key = await deriveAesKey(pw, passVaultMeta.salt);
+        const key = await deriveAesKey(pw, passVaultMeta.salt, passVaultMeta.iterations || 150000);
         const ver = await decryptJsonWithKey(key, passVaultMeta.verifierIv, passVaultMeta.verifierCipher);
         if (ver?.check !== VERIFIER_TEXT) throw new Error('bad');
         vaultCryptoKey = key;
@@ -3371,6 +3402,7 @@
         encryptedLogins: visible('logins', encryptedLogins).map(({ iv, data }) => ({ iv, data })),
         passVaultMeta: passVaultMeta ? {
           salt: passVaultMeta.salt,
+          iterations: passVaultMeta.iterations || 150000,
           verifierIv: passVaultMeta.verifierIv,
           verifierCipher: passVaultMeta.verifierCipher
         } : null
