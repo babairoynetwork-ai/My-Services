@@ -13,7 +13,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --indigo: #1e3a8a;
@@ -1112,6 +1113,110 @@
       accent-color: var(--amber);
     }
 
+    /* Password Vault Styles */
+    .service-icon.passvault {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: #facc15;
+      box-shadow: 0 8px 18px -6px rgba(30, 64, 175, 0.45);
+    }
+
+    .lock-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 18px 22px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .lock-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px -8px rgba(30, 58, 138, 0.55);
+    }
+
+    .lock-card h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lock-card p.lock-sub {
+      margin: 6px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .secret-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .secret-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .secret-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .secret-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+      margin-top: 1px;
+    }
+
+    .bio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--indigo);
+    }
+
+    .bio-bar button {
+      border: 1px solid var(--blue);
+      background: #fff;
+      color: var(--indigo);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* Toasts */
     .toast-container {
       position: fixed;
@@ -1307,6 +1412,19 @@
               <span id="homeLinksCount" class="count-badge teal">0 লিংক</span>
             </div>
           </button>
+          <!-- 5. Encrypted Login & Password Vault -->
+          <button type="button" class="service-card" data-nav="logins">
+            <div class="service-top">
+              <div class="service-icon passvault">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="service-info">
+                <h3>লগইন ও পাসওয়ার্ড ভল্ট</h3>
+                <p>মাস্টার পাসওয়ার্ড ও ফিঙ্গারপ্রিন্ট লক</p>
+              </div>
+              <span id="homeLoginsCount" class="count-badge">🔒 0 টি</span>
+            </div>
+          </button>
         </div>
 
         <div class="quick-links">
@@ -1490,6 +1608,94 @@
         <div id="linksList" class="item-list"></div>
       </main>
     </section>
+
+    <!-- SCREEN 6: ENCRYPTED LOGIN & PASSWORD VAULT -->
+    <section id="loginsScreen" class="hidden">
+      <header class="hero-header compact">
+        <div class="header-row">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home" aria-label="ফিরে যান">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div class="brand-text">
+              <h1 style="font-size:17.5px;">লগইন ও পাসওয়ার্ড ভল্ট</h1>
+              <div class="brand-sub">AES-256 এনক্রিপ্টেড ভল্ট</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn hidden" id="lockVaultBtn" title="ভল্ট লক করুন" aria-label="ভল্ট লক করুন">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Setup View (first time only) -->
+        <div id="vaultSetupView" class="lock-card hidden">
+          <div class="lock-badge">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg>
+          </div>
+          <h3>মাস্টার পাসওয়ার্ড সেট করো</h3>
+          <p class="lock-sub">তোমার ওয়েবসাইটের ইউজারনেম ও পাসওয়ার্ড এনক্রিপ্ট করে রাখতে একটি মাস্টার পাসওয়ার্ড দাও। (ভুলে গেলে রিকভার করা যাবে না!)</p>
+          <div id="vaultSetupError" class="error-banner hidden" style="text-align:left;"></div>
+          <form id="vaultSetupForm" style="text-align:left;">
+            <div class="field">
+              <label for="setupMasterPw">মাস্টার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+              <input id="setupMasterPw" class="input" type="password" minlength="6" required placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="setupMasterPw2">আবার লিখো (Confirm)</label>
+              <input id="setupMasterPw2" class="input" type="password" minlength="6" required placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <button type="submit" id="vaultSetupSubmitBtn" class="btn-primary">ভল্ট চালু করুন</button>
+          </form>
+        </div>
+
+        <!-- Locked View -->
+        <div id="vaultLockView" class="lock-card hidden">
+          <div class="lock-badge">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>ভল্ট লক করা আছে</h3>
+          <p class="lock-sub">সেভ করা ইউজারনেম ও পাসওয়ার্ড দেখতে মাস্টার পাসওয়ার্ড বা ফিঙ্গারপ্রিন্ট দাও।</p>
+          <div id="vaultUnlockError" class="error-banner hidden" style="text-align:left;"></div>
+          <form id="vaultUnlockForm" style="text-align:left;">
+            <div class="field">
+              <label for="unlockMasterPw">মাস্টার পাসওয়ার্ড</label>
+              <div class="input-box">
+                <input id="unlockMasterPw" class="input" type="password" required placeholder="••••••••" autocomplete="current-password" style="padding-right:44px;" />
+                <button type="button" id="toggleUnlockPwBtn" class="pw-toggle" aria-label="দেখুন">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="vaultUnlockSubmitBtn" class="btn-primary">Unlock করুন</button>
+          </form>
+          <button type="button" id="fingerprintUnlockBtn" class="btn-secondary hidden" style="width:100%;margin-top:10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></svg>
+            <span>Unlock with Fingerprint</span>
+          </button>
+        </div>
+
+        <!-- Unlocked View -->
+        <div id="vaultUnlockedView" class="hidden">
+          <div class="info-banner">নিরাপত্তার জন্য ব্যাংক পাসওয়ার্ড, কার্ড ডিটেইল বা UPI PIN এখানে সেভ করবেন না।</div>
+          <div class="bio-bar" id="bioSetupBar">
+            <span id="bioStatusLabel">ফিঙ্গারপ্রিন্ট লক চালু করলে দ্রুত খুলবে</span>
+            <button type="button" id="bioToggleBtn">চালু করুন</button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="loginsSearchInput" class="search-input" placeholder="ওয়েবসাইট বা নোট খুঁজুন..." />
+            </div>
+            <button type="button" class="add-btn" id="addLoginBtn">+ নতুন যোগ করুন</button>
+          </div>
+          <div id="loginsList" class="item-list"></div>
+        </div>
+      </main>
+    </section>
   </div>
 
   <!-- MODAL: Add/Edit Consumer -->
@@ -1623,6 +1829,40 @@
     </div>
   </div>
 
+  <!-- MODAL: Add/Edit Website Login -->
+  <div id="loginItemModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="loginItemModalTitle">নতুন ওয়েবসাইট লগইন</h3>
+        <button type="button" class="close-btn" data-close="loginItemModal" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="info-banner" style="margin-bottom:12px;">সব তথ্য এনক্রিপ্ট করে সেভ হবে। ব্যাংক বা UPI PIN দেবেন না।</div>
+      <form id="loginItemForm">
+        <input type="hidden" id="editLoginItemId" />
+        <div class="field">
+          <label for="liSiteInput">ওয়েবসাইট / অ্যাপের নাম *</label>
+          <input id="liSiteInput" class="input" type="text" placeholder="যেমন: WBSEDCL Portal / Indane Gas" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="liUserInput">ইউজারনেম / আইডি *</label>
+          <input id="liUserInput" class="input" type="text" placeholder="যেমন: rahul_wb01" required maxlength="120" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="liPassInput">পাসওয়ার্ড (ঐচ্ছিক)</label>
+          <input id="liPassInput" class="input" type="password" placeholder="••••••••" maxlength="160" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="liNoteInput">নোট (ঐচ্ছিক)</label>
+          <input id="liNoteInput" class="input" type="text" placeholder="কোনো বাড়তি তথ্য..." maxlength="120" />
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ghost" data-close="loginItemModal">বাতিল</button>
+          <button type="submit" id="saveLoginItemBtn" class="btn-primary">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Pay Popup -->
   <div id="payModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
@@ -1688,6 +1928,29 @@
   <!-- Toasts (including 30-second Undo Delete) -->
   <div id="toastContainer" class="toast-container"></div>
 
+  <script>
+    // Instant-boot before Firebase module finishes loading
+    try {
+      const raw = localStorage.getItem('ms_instant_cache_v1');
+      if (raw) {
+        const c = JSON.parse(raw);
+        if (c && c.email) {
+          document.getElementById('loadingScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          document.getElementById('userEmailLabel').textContent = c.email;
+          document.getElementById('syncStatusText').textContent = 'সিঙ্ক হচ্ছে...';
+          if (c.counts) {
+            document.getElementById('homeTotalCount').textContent = c.counts.total ?? 0;
+            document.getElementById('homePendingCount').textContent = c.counts.pending ?? 0;
+            document.getElementById('homePaidCount').textContent = c.counts.paid ?? 0;
+            document.getElementById('homeNotesCount').textContent = (c.counts.notes ?? 0) + ' নোট';
+            document.getElementById('homeVaultCount').textContent = (c.counts.vault ?? 0) + ' টি';
+            document.getElementById('homeLinksCount').textContent = (c.counts.links ?? 0) + ' লিংক';
+          }
+        }
+      }
+    } catch (e) {}
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import {
@@ -1708,6 +1971,7 @@
       setDoc,
       onSnapshot,
       getDocsFromServer,
+      getDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -1728,10 +1992,50 @@
     // State
     let currentUser = null;
     let unsubscribers = [];
-    let consumers = [];
-    let notes = [];
-    let vaultItems = [];
-    let quickLinks = [];
+    const CACHE_KEY = 'ms_instant_cache_v1';
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+    function saveLocalCache() {
+      if (!currentUser) return;
+      try {
+        const thisMonth = getCurrentMonth();
+        const cList = visible('consumers', consumers);
+        const paidCount = cList.filter((c) => c.paidMonths && c.paidMonths[thisMonth]).length;
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          email: currentUser.email || '',
+          consumers: cList.map(({ id, name, consumerId, note, paidMonths }) => ({ id, name, consumerId, note, paidMonths: paidMonths || {} })),
+          notes: visible('notes', notes).map(({ id, title, body, pinned, dateStr }) => ({ id, title, body, pinned: Boolean(pinned), dateStr: dateStr || '' })),
+          vault: visible('vault', vaultItems).map(({ id, label, category, value, note, masked }) => ({ id, label, category, value, note, masked: Boolean(masked) })),
+          links: visible('links', quickLinks).map(({ id, title, url, category }) => ({ id, title, url, category })),
+          counts: {
+            total: cList.length,
+            pending: cList.length - paidCount,
+            paid: paidCount,
+            notes: visible('notes', notes).length,
+            vault: visible('vault', vaultItems).length,
+            links: visible('links', quickLinks).length
+          }
+        }));
+      } catch {}
+    }
+
+    const _bootCache = loadLocalCache();
+    let consumers = Array.isArray(_bootCache?.consumers) ? _bootCache.consumers : [];
+    let notes = Array.isArray(_bootCache?.notes) ? _bootCache.notes : [];
+    let vaultItems = Array.isArray(_bootCache?.vault) ? _bootCache.vault : [];
+    let quickLinks = Array.isArray(_bootCache?.links) ? _bootCache.links : [];
+    let encryptedLogins = []; // raw Firestore docs { id, iv, data }
+    let decryptedLogins = []; // ONLY in RAM while unlocked
+    let passVaultMeta = null; // { salt, verifierIv, verifierCipher }
+    let vaultCryptoKey = null; // ONLY in RAM while unlocked
+    const revealedLoginUserIds = new Set();
+    const revealedLoginPassIds = new Set();
     let currentFilter = 'all';
     let currentVaultCat = 'সব';
     let selectedMonth = getCurrentMonth();
@@ -1941,6 +2245,7 @@
 
       $('homeVaultCount').textContent = `${visible('vault', vaultItems).length} টি`;
       $('homeLinksCount').textContent = `${visible('links', quickLinks).length} লিংক`;
+      $('homeLoginsCount').textContent = `🔒 ${visible('logins', encryptedLogins).length} টি`;
     }
 
     function renderConsumers() {
@@ -2173,7 +2478,8 @@
       electric: 'electricScreen',
       notes: 'notesScreen',
       vault: 'vaultScreen',
-      links: 'linksScreen'
+      links: 'linksScreen',
+      logins: 'loginsScreen'
     };
 
     let currentScreen = 'home';
@@ -2189,10 +2495,16 @@
     }
 
     function applyScreenUI(name) {
+      if (currentScreen === 'logins' && name !== 'logins') {
+        lockPassVault(true);
+      }
       currentScreen = name;
       Object.entries(SCREENS).forEach(([k, id]) => {
         $(id).classList.toggle('hidden', k !== name);
       });
+      if (name === 'logins') {
+        openLoginsGate();
+      }
       renderAll();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -2200,6 +2512,7 @@
     function showScreen(name, fromPop = false) {
       if (!fromPop) {
         initBackHistory();
+      renderAll();
         if (name === 'home') {
           backPressCount = 0;
           if (history.state && history.state.msType === 'sub') {
@@ -2289,7 +2602,8 @@
       unsubscribers = [];
 
       if (!user) {
-        consumers = []; notes = []; vaultItems = []; quickLinks = [];
+        consumers = []; notes = []; vaultItems = []; quickLinks = []; encryptedLogins = []; passVaultMeta = null; lockPassVault(true);
+        try { localStorage.removeItem(CACHE_KEY); } catch {}
         $('appShell').classList.add('hidden');
         $('loginScreen').classList.remove('hidden');
         return;
@@ -2308,6 +2622,7 @@
             setter(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
             $('syncStatusText').textContent = 'Cloud Sync চালু';
             renderAll();
+            saveLocalCache();
           },
           (err) => {
             console.error(colName, err);
@@ -2321,6 +2636,14 @@
       subscribe('notes', (v) => { notes = v; });
       subscribe('vault', (v) => { vaultItems = v; });
       subscribe('links', (v) => { quickLinks = v; });
+      subscribe('logins', (v) => {
+        encryptedLogins = v;
+        if (vaultCryptoKey) decryptAllLogins();
+      });
+      unsubscribers.push(onSnapshot(doc(db, 'users', user.uid, 'meta', 'passVault'), (snap) => {
+        passVaultMeta = snap.exists() ? snap.data() : null;
+        if (currentScreen === 'logins') openLoginsGate();
+      }, () => {}));
     });
 
     // Login
@@ -2357,6 +2680,7 @@
 
     $('logoutBtn').addEventListener('click', async () => {
       await flushPendingDeletes();
+      try { localStorage.removeItem(CACHE_KEY); } catch {}
       await signOut(auth);
       showScreen('home');
     });
@@ -2655,6 +2979,377 @@
       }
     });
 
+    // =========================================================================
+    // ENCRYPTED LOGIN & PASSWORD VAULT (AES-256-GCM + PBKDF2 + Optional WebAuthn)
+    // =========================================================================
+    const BIO_KEY = () => `ms_bio_${currentUser?.uid || 'none'}`;
+    const VERIFIER_TEXT = 'MY_SERVICES_VAULT_OK_V1';
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let s = '';
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+
+    function b64ToBuf(b64) {
+      const s = atob(b64);
+      const bytes = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function deriveAesKey(password, saltB64) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToBuf(saltB64), iterations: 150000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        true,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptJsonWithKey(key, obj) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+      return { iv: bufToB64(iv), data: bufToB64(data) };
+    }
+
+    async function decryptJsonWithKey(key, ivB64, dataB64) {
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBuf(ivB64) }, key, b64ToBuf(dataB64));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function lockPassVault(silent = false) {
+      vaultCryptoKey = null;
+      decryptedLogins = [];
+      revealedLoginUserIds.clear();
+      revealedLoginPassIds.clear();
+      $('lockVaultBtn')?.classList.add('hidden');
+      $('unlockMasterPw') && ($('unlockMasterPw').value = '');
+      if (!silent && currentScreen === 'logins') {
+        openLoginsGate();
+        showToast('ভল্ট লক হয়ে গেছে', 1600);
+      }
+    }
+
+    function getBioRecord() {
+      try {
+        const raw = localStorage.getItem(BIO_KEY());
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function updateBioUI() {
+      const rec = getBioRecord();
+      const supported = Boolean(window.PublicKeyCredential && navigator.credentials);
+      if (!supported) {
+        $('bioSetupBar').classList.add('hidden');
+        $('fingerprintUnlockBtn').classList.add('hidden');
+        return;
+      }
+      $('bioSetupBar').classList.remove('hidden');
+      if (rec && rec.credId && rec.jwk) {
+        $('bioStatusLabel').textContent = 'ফিঙ্গারপ্রিন্ট লক চালু আছে';
+        $('bioToggleBtn').textContent = 'বন্ধ করুন';
+        $('fingerprintUnlockBtn').classList.remove('hidden');
+      } else {
+        $('bioStatusLabel').textContent = 'ফিঙ্গারপ্রিন্ট লক চালু করলে দ্রুত খুলবে';
+        $('bioToggleBtn').textContent = 'চালু করুন';
+        $('fingerprintUnlockBtn').classList.add('hidden');
+      }
+    }
+
+    function openLoginsGate() {
+      $('vaultSetupView').classList.add('hidden');
+      $('vaultLockView').classList.add('hidden');
+      $('vaultUnlockedView').classList.add('hidden');
+      $('vaultSetupError').classList.add('hidden');
+      $('vaultUnlockError').classList.add('hidden');
+      $('lockVaultBtn').classList.add('hidden');
+
+      if (!passVaultMeta || !passVaultMeta.salt) {
+        $('vaultSetupView').classList.remove('hidden');
+        return;
+      }
+      if (!vaultCryptoKey) {
+        $('vaultLockView').classList.remove('hidden');
+        updateBioUI();
+        return;
+      }
+      $('vaultUnlockedView').classList.remove('hidden');
+      $('lockVaultBtn').classList.remove('hidden');
+      updateBioUI();
+      decryptAllLogins();
+    }
+
+    async function decryptAllLogins() {
+      if (!vaultCryptoKey) return;
+      const out = [];
+      for (const row of visible('logins', encryptedLogins)) {
+        try {
+          if (row.iv && row.data) {
+            const obj = await decryptJsonWithKey(vaultCryptoKey, row.iv, row.data);
+            out.push({ id: row.id, ...obj });
+          }
+        } catch {}
+      }
+      decryptedLogins = out;
+      renderLogins();
+    }
+
+    function renderLogins() {
+      const container = $('loginsList');
+      if (!container) return;
+      if (!vaultCryptoKey) { container.innerHTML = ''; return; }
+      const q = ($('loginsSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = decryptedLogins
+        .filter((item) => !q || (item.site || '').toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q))
+        .sort((a, b) => (a.site || '').localeCompare(b.site || ''));
+
+      if (decryptedLogins.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো লগইন সেভ নেই</strong>উপরের <b>+ নতুন যোগ করুন</b> বাটনে ট্যাপ করে প্রথম ওয়েবসাইটের তথ্য সেভ করো।</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>কোনো মিল পাওয়া যায়নি</strong>অন্য শব্দ দিয়ে সার্চ করো।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const showUser = revealedLoginUserIds.has(item.id);
+        const showPass = revealedLoginPassIds.has(item.id);
+        const userText = showUser ? esc(item.username || '') : '••••••••';
+        const passText = showPass ? esc(item.password || '') : '••••••••••';
+        return `
+          <article class="consumer-card">
+            <div class="card-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="card-name">${esc(item.site)}</h3>
+                ${item.note ? `<span class="note-pill" style="margin-top:4px;">${esc(item.note)}</span>` : ''}
+              </div>
+              <div class="card-tools">
+                <button type="button" class="mini-icon-btn" data-action="edit-login" data-id="${esc(item.id)}" title="এডিট">${ICON_EDIT}</button>
+                <button type="button" class="mini-icon-btn danger" data-action="del-login" data-id="${esc(item.id)}" title="ডিলিট">${ICON_DEL}</button>
+              </div>
+            </div>
+
+            <div class="secret-row">
+              <div class="secret-meta">
+                <div class="secret-lbl">Username</div>
+                <div class="secret-val">${userText}</div>
+              </div>
+              <button type="button" class="mini-icon-btn" data-action="rev-login-user" data-id="${esc(item.id)}" title="দেখুন/লুকান">${ICON_EYE}</button>
+              <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:12px;" data-action="copy-login-user" data-id="${esc(item.id)}">Copy</button>
+            </div>
+
+            ${item.password ? `
+              <div class="secret-row">
+                <div class="secret-meta">
+                  <div class="secret-lbl">Password</div>
+                  <div class="secret-val">${passText}</div>
+                </div>
+                <button type="button" class="mini-icon-btn" data-action="rev-login-pass" data-id="${esc(item.id)}" title="দেখুন/লুকান">${ICON_EYE}</button>
+                <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:12px;" data-action="copy-login-pass" data-id="${esc(item.id)}">Copy</button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    $('lockVaultBtn').addEventListener('click', () => lockPassVault(false));
+    $('toggleUnlockPwBtn').addEventListener('click', () => {
+      const inp = $('unlockMasterPw');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    // Setup Master Password
+    $('vaultSetupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const p1 = $('setupMasterPw').value;
+      const p2 = $('setupMasterPw2').value;
+      const errEl = $('vaultSetupError');
+      errEl.classList.add('hidden');
+      if (p1.length < 6) {
+        errEl.textContent = 'কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।';
+        errEl.classList.remove('hidden'); return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = 'দুটো পাসওয়ার্ড মিলছে না।';
+        errEl.classList.remove('hidden'); return;
+      }
+      const btn = $('vaultSetupSubmitBtn'); btn.disabled = true; btn.textContent = 'চালু হচ্ছে...';
+      try {
+        const salt = bufToB64(crypto.getRandomValues(new Uint8Array(16)));
+        const key = await deriveAesKey(p1, salt);
+        const encVer = await encryptJsonWithKey(key, { check: VERIFIER_TEXT });
+        const meta = { salt, verifierIv: encVer.iv, verifierCipher: encVer.data, updatedAt: serverTimestamp() };
+        await setDoc(doc(db, 'users', currentUser.uid, 'meta', 'passVault'), meta);
+        passVaultMeta = { salt, verifierIv: encVer.iv, verifierCipher: encVer.data };
+        vaultCryptoKey = key;
+        $('setupMasterPw').value = ''; $('setupMasterPw2').value = '';
+        showToast('পাসওয়ার্ড ভল্ট চালু হয়ে গেছে!');
+        openLoginsGate();
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = 'ভল্ট চালু করা যায়নি। ইন্টারনেট চেক করো।';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = 'ভল্ট চালু করুন';
+      }
+    });
+
+    // Unlock with Master Password
+    $('vaultUnlockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!passVaultMeta) return;
+      const pw = $('unlockMasterPw').value;
+      const errEl = $('vaultUnlockError');
+      errEl.classList.add('hidden');
+      const btn = $('vaultUnlockSubmitBtn'); btn.disabled = true; btn.textContent = 'খুলছে...';
+      try {
+        const key = await deriveAesKey(pw, passVaultMeta.salt);
+        const ver = await decryptJsonWithKey(key, passVaultMeta.verifierIv, passVaultMeta.verifierCipher);
+        if (ver?.check !== VERIFIER_TEXT) throw new Error('bad');
+        vaultCryptoKey = key;
+        $('unlockMasterPw').value = '';
+        openLoginsGate();
+      } catch {
+        errEl.textContent = 'মাস্টার পাসওয়ার্ড ভুল হয়েছে!';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Unlock করুন';
+      }
+    });
+
+    // Enable / Disable Fingerprint (WebAuthn Platform Authenticator)
+    $('bioToggleBtn').addEventListener('click', async () => {
+      const existing = getBioRecord();
+      if (existing) {
+        localStorage.removeItem(BIO_KEY());
+        updateBioUI();
+        showToast('ফিঙ্গারপ্রিন্ট লক বন্ধ করা হয়েছে');
+        return;
+      }
+      if (!vaultCryptoKey) { showToast('আগে মাস্টার পাসওয়ার্ড দিয়ে আনলক করো।'); return; }
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = new TextEncoder().encode(currentUser.uid.slice(0, 32));
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'My Services' },
+            user: { id: userId, name: currentUser.email || 'user', displayName: 'My Services User' },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+        const jwk = await crypto.subtle.exportKey('jwk', vaultCryptoKey);
+        localStorage.setItem(BIO_KEY(), JSON.stringify({ credId: bufToB64(cred.rawId), jwk }));
+        updateBioUI();
+        showToast('ফিঙ্গারপ্রিন্ট লক চালু হয়ে গেছে!');
+      } catch (err) {
+        console.error(err);
+        showToast('এই ফোনে/ব্রাউজারে ফিঙ্গারপ্রিন্ট চালু করা যায়নি।');
+      }
+    });
+
+    // Unlock with Fingerprint
+    $('fingerprintUnlockBtn').addEventListener('click', async () => {
+      const rec = getBioRecord();
+      if (!rec || !rec.credId || !rec.jwk) return;
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{ id: b64ToBuf(rec.credId), type: 'public-key' }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        vaultCryptoKey = await crypto.subtle.importKey('jwk', rec.jwk, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+        openLoginsGate();
+      } catch (err) {
+        console.error(err);
+        showToast('ফিঙ্গারপ্রিন্ট মেলেনি বা বাতিল করা হয়েছে।');
+      }
+    });
+
+    // Logins CRUD
+    $('loginsSearchInput').addEventListener('input', renderLogins);
+    $('addLoginBtn').addEventListener('click', () => {
+      $('editLoginItemId').value = '';
+      $('loginItemModalTitle').textContent = 'নতুন ওয়েবসাইট লগইন';
+      $('liSiteInput').value = ''; $('liUserInput').value = ''; $('liPassInput').value = ''; $('liNoteInput').value = '';
+      openModal('loginItemModal');
+    });
+
+    $('loginItemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || !vaultCryptoKey) return;
+      const docId = $('editLoginItemId').value.trim();
+      const payload = {
+        site: $('liSiteInput').value.trim(),
+        username: $('liUserInput').value.trim(),
+        password: $('liPassInput').value,
+        note: $('liNoteInput').value.trim()
+      };
+      if (!payload.site || !payload.username) return;
+      const btn = $('saveLoginItemBtn'); btn.disabled = true; btn.textContent = 'এনক্রিপ্ট হচ্ছে...';
+      try {
+        const enc = await encryptJsonWithKey(vaultCryptoKey, payload);
+        if (docId) {
+          await updateDoc(doc(db, 'users', currentUser.uid, 'logins', docId), { iv: enc.iv, data: enc.data, updatedAt: serverTimestamp() });
+          showToast('লগইন তথ্য আপডেট হয়েছে!');
+        } else {
+          await addDoc(collection(db, 'users', currentUser.uid, 'logins'), { iv: enc.iv, data: enc.data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          showToast('নিরাপদে এনক্রিপ্ট করে সেভ হয়েছে!');
+        }
+        closeModal('loginItemModal');
+      } catch (err) { console.error(err); showToast('সেভ করা যায়নি।'); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+    });
+
+    $('loginsList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || !currentUser || !vaultCryptoKey) return;
+      const id = btn.dataset.id;
+      const item = decryptedLogins.find((x) => x.id === id);
+      if (!item) return;
+      const act = btn.dataset.action;
+      if (act === 'rev-login-user') {
+        revealedLoginUserIds.has(id) ? revealedLoginUserIds.delete(id) : revealedLoginUserIds.add(id);
+        renderLogins();
+      } else if (act === 'rev-login-pass') {
+        revealedLoginPassIds.has(id) ? revealedLoginPassIds.delete(id) : revealedLoginPassIds.add(id);
+        renderLogins();
+      } else if (act === 'copy-login-user') {
+        showToast((await copyToClipboard(item.username || '')) ? 'ইউজারনেম কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+      } else if (act === 'copy-login-pass') {
+        showToast((await copyToClipboard(item.password || '')) ? 'পাসওয়ার্ড কপি হয়েছে!' : 'কপি করা যায়নি।', 1800);
+      } else if (act === 'edit-login') {
+        $('editLoginItemId').value = item.id;
+        $('loginItemModalTitle').textContent = 'লগইন এডিট করুন';
+        $('liSiteInput').value = item.site || '';
+        $('liUserInput').value = item.username || '';
+        $('liPassInput').value = item.password || '';
+        $('liNoteInput').value = item.note || '';
+        openModal('loginItemModal');
+      } else if (act === 'del-login') {
+        const raw = encryptedLogins.find((x) => x.id === id);
+        if (raw) {
+          scheduleDeleteWithUndo('logins', raw, item.site);
+          decryptAllLogins();
+        }
+      }
+    });
+
     // EXPORT / RESTORE JSON (v2 covers all 4 modules; backward compatible with v1)
     function exportBackupJson() {
       const payload = {
@@ -2672,7 +3367,13 @@
         })),
         links: visible('links', quickLinks).map(({ title, url, category }) => ({
           title: title || '', url: url || '', category: category || ''
-        }))
+        })),
+        encryptedLogins: visible('logins', encryptedLogins).map(({ iv, data }) => ({ iv, data })),
+        passVaultMeta: passVaultMeta ? {
+          salt: passVaultMeta.salt,
+          verifierIv: passVaultMeta.verifierIv,
+          verifierCipher: passVaultMeta.verifierCipher
+        } : null
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);

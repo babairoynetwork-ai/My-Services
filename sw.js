@@ -1,4 +1,5 @@
-const CACHE_NAME = 'my-services-v3';
+const CACHE_NAME = 'my-services-v6';
+const SDK_CACHE = 'my-services-sdk-v10.12.5';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -19,7 +20,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== SDK_CACHE)
           .map((key) => caches.delete(key))
       )
     )
@@ -33,6 +34,23 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
+  // Cache-first for immutable versioned Firebase SDK JS files (big cold-start speedup!)
+  if (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/10.12.5/')) {
+    event.respondWith(
+      caches.open(SDK_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.status === 200) cache.put(req, res.clone());
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // Never cache live Firebase Auth / Firestore / WBSEDCL API calls
   if (
     url.origin !== self.location.origin ||
     url.hostname.includes('googleapis.com') ||
@@ -43,19 +61,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Stale-while-revalidate for index.html / navigation (opens instantaneously, updates in background)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          return res;
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match('./index.html').then((cached) => {
+          const networkFetch = fetch(req)
+            .then((res) => {
+              if (res && res.status === 200) cache.put('./index.html', res.clone());
+              return res;
+            })
+            .catch(() => cached);
+          return cached || networkFetch;
         })
-        .catch(() => caches.match('./index.html'))
+      )
     );
     return;
   }
 
+  // Cache-first for local static assets (icons, manifest)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
