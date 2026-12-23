@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-services-v7';
+const CACHE_NAME = 'my-services-v8';
 const SDK_CACHE = 'my-services-sdk-v10.12.5';
 const STATIC_ASSETS = [
   './',
